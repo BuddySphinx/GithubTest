@@ -1,0 +1,127 @@
+# ============================================================================
+# DGR De Novo Design with Evo2 - Python Dependencies
+# ============================================================================
+#
+# This file lists all Python packages required to run the DGR design system.
+# Install all dependencies with: pip install -r requirements.txt
+#
+# For GPU acceleration (recommended), ensure you have CUDA installed:
+# - CUDA Toolkit: https://developer.nvidia.com/cuda-downloads
+# - cuDNN: https://developer.nvidia.com/cudnn
+#
+
+# Core Dependencies
+# ============================================================================
+
+# PyTorch - Deep learning framework for running Evo2 model
+# CPU-only version (change to torch==2.1.0+cu118 for GPU support)
+torch>=2.0.0
+
+# NumPy - Numerical computing for array operations
+numpy>=1.24.0
+
+# Evo2 Model (Genomic Foundation Model)
+# ============================================================================
+# NOTE: As of 2025, Evo2 is typically accessed via HuggingFace
+# Install with: pip install evo-model
+# Or access via Transformers library
+transformers>=4.35.0
+
+# Sequence Analysis Libraries
+# ============================================================================
+
+# Biopython - For DNA/protein sequence manipulation and analysis
+biopython>=1.81
+
+# BioPython utilities for GenBank format export
+# (Included in biopython, but listed for clarity)
+
+# Optional but Recommended
+# ============================================================================
+
+# pandas - Data analysis and result organization
+pandas>=2.0.0
+
+# matplotlib - Visualization of sequence features and analysis results
+matplotlib>=3.7.0
+
+# seaborn - Statistical visualizations
+seaborn>=0.12.0
+
+# tqdm - Progress bars for long-running operations
+tqdm>=4.65.0
+
+# scikit-learn - Machine learning utilities for sequence analysis
+scikit-learn>=1.3.0
+
+# Development and Testing
+# ============================================================================
+
+# pytest - Unit testing framework
+pytest>=7.4.0
+
+# black - Code formatting
+black>=23.0.0
+
+# flake8 - Code linting
+flake8>=6.0.0
+
+# mypy - Type checking
+mypy>=1.5.0
+
+# Jupyter - For interactive notebook usage
+# ============================================================================
+
+# jupyter - Jupyter notebook environment
+jupyter>=1.0.0
+
+# ipykernel - Python kernel for Jupyter
+ipykernel>=6.25.0
+
+# Additional Utilities
+# ============================================================================
+
+# requests - HTTP library for downloading models/data
+requests>=2.31.0
+
+# pyyaml - Configuration file parsing
+pyyaml>=6.0
+
+# ============================================================================
+# Installation Instructions
+# ============================================================================
+#
+# 1. Basic Installation (CPU only):
+#    pip install -r requirements.txt
+#
+# 2. With GPU Support:
+#    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#    pip install -r requirements.txt
+#
+# 3. For Development:
+#    pip install -r requirements.txt
+#    pip install -e .  # If you have a setup.py
+#
+# 4. Verify Installation:
+#    python -c "import torch; print(torch.__version__)"
+#    python -c "import numpy; print(numpy.__version__)"
+#
+# ============================================================================
+# Troubleshooting
+# ============================================================================
+#
+# If you encounter issues:
+#
+# 1. "No module named 'evo'":
+#    The Evo2 model may need to be installed separately or accessed via
+#    HuggingFace Transformers. Check the latest Evo2 documentation.
+#
+# 2. CUDA errors:
+#    Ensure your PyTorch version matches your CUDA version
+#    Check with: nvidia-smi (shows CUDA version)
+#
+# 3. Memory errors:
+#    Large models like Evo2 require significant RAM/VRAM
+#    Consider using a smaller model or reducing batch size
+#
+# ============================================================================
